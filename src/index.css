@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic Theme Tokens for Light (Hanji), Dark (Obsidian), and Color (Dancheong Silk) */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f1ec;
+  --bg-elevated: #ffffff;
+  --border-hairline: #e5e2dc;
+  --border-strong: #cfc9be;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent-primary: #1e293b;
+  --accent-primary-fg: #faf9f6;
+  --accent-highlight: #2b4c7e;
+  --thread-base: #c5bfb4;
+  --thread-active: #1e293b;
+  --thread-shadow: rgba(24, 24, 27, 0.08);
+  --dot-grid: rgba(24, 24, 27, 0.06);
+
+  /* Syntax role tokens (restrained ink tones in light mode) */
+  --role-clause-bg: #f4f5f7;
+  --role-clause-border: #cbd5e1;
+  --role-clause-fg: #1e293b;
+  --role-clause-thread: #475569;
+
+  --role-nominal-bg: #ffffff;
+  --role-nominal-border: #d6d3cd;
+  --role-nominal-fg: #27272a;
+  --role-nominal-thread: #64748b;
+
+  --role-predicate-bg: #f8f7f4;
+  --role-predicate-border: #c7c2b8;
+  --role-predicate-fg: #18181b;
+  --role-predicate-thread: #334155;
+
+  --role-particle-bg: #f6f4ef;
+  --role-particle-border: #dcd6cb;
+  --role-particle-fg: #52525b;
+  --role-particle-thread: #94a3b8;
+
+  --role-modifier-bg: #fcfbf9;
+  --role-modifier-border: #d8d4cb;
+  --role-modifier-fg: #3f3f46;
+  --role-modifier-thread: #78716c;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0e1014;
+  --bg-surface: #161920;
+  --bg-subtle: #1d212a;
+  --bg-elevated: #222732;
+  --border-hairline: #2a2f3c;
+  --border-strong: #3e4556;
+  --text-primary: #f1f0eb;
+  --text-secondary: #b4b8c2;
+  --text-muted: #848996;
+  --accent-primary: #e8dcc4;
+  --accent-primary-fg: #12141a;
+  --accent-highlight: #d8c298;
+  --thread-base: #3a4152;
+  --thread-active: #e8dcc4;
+  --thread-shadow: rgba(0, 0, 0, 0.45);
+  --dot-grid: rgba(241, 240, 235, 0.055);
+
+  --role-clause-bg: #1c212c;
+  --role-clause-border: #3d465a;
+  --role-clause-fg: #f1f0eb;
+  --role-clause-thread: #8a95ad;
+
+  --role-nominal-bg: #171b22;
+  --role-nominal-border: #323947;
+  --role-nominal-fg: #e8e6e0;
+  --role-nominal-thread: #737d91;
+
+  --role-predicate-bg: #1b1f27;
+  --role-predicate-border: #3c4352;
+  --role-predicate-fg: #f3efe6;
+  --role-predicate-thread: #9ca3b5;
+
+  --role-particle-bg: #14171e;
+  --role-particle-border: #2c3240;
+  --role-particle-fg: #c2c5cf;
+  --role-particle-thread: #646c7e;
+
+  --role-modifier-bg: #181b23;
+  --role-modifier-border: #343a48;
+  --role-modifier-fg: #dad8d1;
+  --role-modifier-thread: #7c8496;
+}
+
+[data-theme="color"] {
+  --bg-canvas: #0f131d;
+  --bg-surface: #161b28;
+  --bg-subtle: #1e2435;
+  --bg-elevated: #232a3d;
+  --border-hairline: #2b3348;
+  --border-strong: #404c69;
+  --text-primary: #f2f0ea;
+  --text-secondary: #c1c6d4;
+  --text-muted: #8a92a6;
+  --accent-primary: #4e89c9;
+  --accent-primary-fg: #0b111c;
+  --accent-highlight: #e89b72;
+  --thread-base: #3e4963;
+  --thread-active: #7fb2eb;
+  --thread-shadow: rgba(0, 0, 0, 0.5);
+  --dot-grid: rgba(148, 173, 218, 0.085);
+
+  /* Midnight Dancheong: Dark Chromatic Syntax Palette */
+  /* Clause spine (S, CP, TP): Luminous Indigo */
+  --role-clause-bg: #172236;
+  --role-clause-border: #466fa6;
+  --role-clause-fg: #99c5fa;
+  --role-clause-thread: #5e92d4;
+
+  /* Nominals (NP, N, TopP, Det, Pron): Warm Terracotta Coral */
+  --role-nominal-bg: #2a191c;
+  --role-nominal-border: #a6544b;
+  --role-nominal-fg: #f5a095;
+  --role-nominal-thread: #d46d61;
+
+  /* Predicates (VP, V, AuxP, NegP, VoiceP): Celadon Jade */
+  --role-predicate-bg: #132725;
+  --role-predicate-border: #3b8a7d;
+  --role-predicate-fg: #82d9c9;
+  --role-predicate-thread: #4cb3a1;
+
+  /* Particles & Case (KP, PP, K, P, Conj): Burnished Ochre Gold */
+  --role-particle-bg: #282113;
+  --role-particle-border: #a68038;
+  --role-particle-fg: #f0ca7a;
+  --role-particle-thread: #cf9f44;
+
+  /* Modifiers & Embedded Clauses (AdvP, AdjP, RelP, SubP): Mulberry Orchid */
+  --role-modifier-bg: #23182c;
+  --role-modifier-border: #8b5ca3;
+  --role-modifier-fg: #d9aaf0;
+  --role-modifier-thread: #ab78c7;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"],
+  [data-theme="color"] {
+    color-scheme: dark;
+  }
+
+  [data-theme="dark"] body,
+  [data-theme="color"] body {
+    letter-spacing: 0.01em;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", "Noto Sans KR", Georgia, serif;
+}
+
+.font-korean {
+  font-family: "Noto Sans KR", "Plus Jakarta Sans", sans-serif;
+  word-break: keep-all;
+}
+
+.font-mono-code {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.canvas-grid-bg {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Smooth focus ring */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Sil — Korean Phrase Structure Threads",
+  "description": "An interactive Korean linguistics studio for building, dragging, and understanding Korean sentences through threaded phrase structure trees.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
